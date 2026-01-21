@@ -128,7 +128,7 @@ function App() {
                     </motion.div>
                 )}
 
-                <footer className="mt-24 text-white font-bold text-sm uppercase tracking-wider drop-shadow-lg text-center bg-black/20 py-4 px-8 rounded-full backdrop-blur-md border border-white/10 mb-8">
+                <footer className="mt-auto pb-8 text-white font-bold text-xs md:text-sm uppercase tracking-widest drop-shadow-md text-center opacity-80">
                     &copy; 2026 DailyWeather. Real-time data powered by OpenWeatherMap
                 </footer>
             </div>

@@ -1,0 +1,29 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    --foreground-rgb: 255, 255, 255;
+    --background-start-rgb: 10, 10, 20;
+    --background-end-rgb: 0, 0, 10;
+}
+
+body {
+    margin: 0;
+    color: rgb(var(--foreground-rgb));
+    background: linear-gradient(to bottom,
+            transparent,
+            rgb(var(--background-end-rgb))) rgb(var(--background-start-rgb));
+    min-height: 100vh;
+    font-family: 'Inter', sans-serif;
+}
+
+@layer components {
+    .glass-card {
+        @apply bg-white bg-opacity-10 backdrop-blur-lg border border-white border-opacity-20 rounded-3xl;
+    }
+
+    .glass-input {
+        @apply bg-white bg-opacity-5 backdrop-blur-md border border-white border-opacity-10 rounded-xl px-4 py-2 text-white outline-none focus:border-opacity-30 transition-all;
+    }
+}

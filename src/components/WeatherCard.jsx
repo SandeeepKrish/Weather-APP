@@ -32,33 +32,33 @@ export default function WeatherCard({ weather, locationName }) {
                         <p className="text-2xl font-bold mt-2 capitalize drop-shadow-md">{weather.condition}</p>
                     </div>
 
-                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 w-full lg:w-auto lg:min-w-[400px] z-10 flex-shrink-0">
+                    <div className="grid grid-cols-2 md:grid-cols-3 gap-2 w-full lg:w-auto z-10 box-border content-center justify-center">
                         <StatItem
-                            icon={<Wind size={20} />}
+                            icon={<Wind size={16} />}
                             label="Wind"
                             value={`${weather.windSpeed} m/s`}
                             onClick={() => setSelectedStat({ type: 'Wind', value: `${weather.windSpeed} m/s` })}
                         />
                         <StatItem
-                            icon={<Droplets size={20} />}
+                            icon={<Droplets size={16} />}
                             label="Humidity"
                             value={`${weather.humidity}%`}
                             onClick={() => setSelectedStat({ type: 'Humidity', value: `${weather.humidity}%` })}
                         />
                         <StatItem
-                            icon={<Gauge size={20} />}
+                            icon={<Gauge size={16} />}
                             label="Pressure"
                             value={`${weather.pressure} hPa`}
                             onClick={() => setSelectedStat({ type: 'Pressure', value: `${weather.pressure} hPa` })}
                         />
                         <StatItem
-                            icon={<Cloud size={20} />}
+                            icon={<Cloud size={16} />}
                             label="Clouds"
                             value={`${weather.cloudCover}%`}
                             onClick={() => setSelectedStat({ type: 'Clouds', value: `${weather.cloudCover}%` })}
                         />
                         <StatItem
-                            icon={<Eye size={20} />}
+                            icon={<Eye size={16} />}
                             label="Visibility"
                             value={`${weather.visibility} km`}
                             onClick={() => setSelectedStat({ type: 'Visibility', value: `${weather.visibility} km` })}
@@ -84,13 +84,13 @@ function StatItem({ icon, label, value, onClick }) {
     return (
         <button
             onClick={onClick}
-            className="flex flex-col justify-center items-start bg-black/20 rounded-xl p-3 border border-white/10 hover:bg-black/40 hover:scale-105 active:scale-95 transition-all backdrop-blur-sm shadow-inner w-full min-w-0 cursor-pointer text-left group"
+            className="flex flex-col items-center justify-center p-2 rounded-lg bg-black/20 border border-white/5 hover:bg-black/40 hover:scale-105 active:scale-95 transition-all backdrop-blur-md shadow-sm w-full cursor-pointer group min-h-[70px] max-w-[110px] mx-auto"
         >
-            <div className="flex items-center gap-2 mb-1 w-full text-white/80 group-hover:text-white transition-colors">
+            <div className="flex items-center gap-1 mb-0.5 text-white/70 group-hover:text-white transition-colors">
                 {icon}
-                <p className="text-[10px] uppercase tracking-wider font-bold truncate w-full">{label}</p>
+                <span className="text-[9px] font-bold uppercase tracking-wider">{label}</span>
             </div>
-            <p className="font-black text-sm md:text-base text-white drop-shadow-md break-words w-full leading-tight">{value}</p>
+            <p className="font-bold text-xs text-white drop-shadow-sm text-center truncate w-full px-0.5">{value}</p>
         </button>
     );
 }

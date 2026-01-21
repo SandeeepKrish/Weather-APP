@@ -21,18 +21,18 @@ export default function WeatherCard({ weather, locationName }) {
                     {weather.time}
                 </div>
 
-                <div className="flex flex-col md:flex-row items-center justify-between gap-8">
-                    <div className="text-center md:text-left z-10">
-                        <h2 className="text-3xl md:text-4xl font-black mb-2 drop-shadow-lg tracking-tight leading-none">{locationName}</h2>
+                <div className="flex flex-col lg:flex-row items-center justify-between gap-8 md:gap-12">
+                    <div className="text-center lg:text-left z-10 max-w-full lg:max-w-[50%]">
+                        <h2 className="text-3xl md:text-5xl font-black mb-2 drop-shadow-lg tracking-tight leading-tight break-words">{locationName}</h2>
                         <p className="text-white/90 text-lg font-medium mb-4 drop-shadow-md">{weather.date}</p>
-                        <div className="flex items-center justify-center md:justify-start">
-                            <Thermometer className="text-white mr-2 drop-shadow-md" size={40} />
-                            <span className="text-7xl md:text-8xl font-black drop-shadow-xl tracking-tighter">{Math.round(weather.temp)}°</span>
+                        <div className="flex items-center justify-center lg:justify-start">
+                            <Thermometer className="text-white mr-2 drop-shadow-md" size={48} />
+                            <span className="text-7xl md:text-9xl font-black drop-shadow-xl tracking-tighter">{Math.round(weather.temp)}°</span>
                         </div>
-                        <p className="text-xl font-bold mt-2 capitalize drop-shadow-md">{weather.condition}</p>
+                        <p className="text-2xl font-bold mt-2 capitalize drop-shadow-md">{weather.condition}</p>
                     </div>
 
-                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 w-full mt-6 md:mt-0 md:w-auto z-10">
+                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 w-full lg:w-auto lg:min-w-[400px] z-10 flex-shrink-0">
                         <StatItem
                             icon={<Wind size={20} />}
                             label="Wind"
@@ -84,7 +84,7 @@ function StatItem({ icon, label, value, onClick }) {
     return (
         <button
             onClick={onClick}
-            className="flex flex-col justify-center items-start bg-black/20 rounded-xl p-3 border border-white/10 hover:bg-black/40 hover:scale-105 active:scale-95 transition-all backdrop-blur-sm shadow-inner min-w-[100px] cursor-pointer text-left group"
+            className="flex flex-col justify-center items-start bg-black/20 rounded-xl p-3 border border-white/10 hover:bg-black/40 hover:scale-105 active:scale-95 transition-all backdrop-blur-sm shadow-inner w-full min-w-0 cursor-pointer text-left group"
         >
             <div className="flex items-center gap-2 mb-1 w-full text-white/80 group-hover:text-white transition-colors">
                 {icon}
